@@ -1,0 +1,42 @@
+<div class="container-fluid">
+  <!-- Barra superior -->
+  <div class="bg-primary p-3 d-flex justify-content-between align-items-center">
+    <h4 class="text-white mb-0">Hola: {{currentUser}}</h4>
+    <button class="btn btn-outline-light" (click)="logout()">Cerrar Sesión</button>
+  </div>
+
+  <div class="row mt-4">
+    <!-- Parte 1: Lista de tarjetas -->
+    <div class="col-md-6">
+      <h5>Razas de Perros</h5>
+      <div class="row">
+        @for (dog of dogs; track dog.id) {
+          <div class="col-12 mb-3">
+            <app-tarjeta-mascota 
+              [dog]="dog"
+              [isSelected]="selectedDog?.id === dog.id"
+              (dogSelected)="onDogSelected($event)">
+            </app-tarjeta-mascota>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Parte 2: Información detallada -->
+    <div class="col-md-6">
+      @if (selectedDog) {
+        <div class="card">
+          <img [src]="selectedDog.image" 
+               class="card-img-top" 
+               [alt]="selectedDog.name" 
+               style="height: 300px; object-fit: cover;">
+          <div class="card-body">
+            <h5 class="card-title">{{selectedDog.name}}</h5>
+            <p class="card-text"><strong>Esperanza de vida:</strong> {{selectedDog.lifeSpan}}</p>
+            <p class="card-text">{{selectedDog.description}}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

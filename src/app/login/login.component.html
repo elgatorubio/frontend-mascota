@@ -1,0 +1,52 @@
+<div class="container-fluid">
+  <!-- Barra de color superior -->
+  <div class="bg-primary p-3">
+    <h4 class="text-white mb-0">Información de acceso</h4>
+  </div>
+
+  <div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-body">
+          <form (ngSubmit)="onLogin()">
+            <!-- Campo Usuario -->
+            <div class="mb-3 position-relative">
+              <label for="username" class="form-label">Nombre de usuario</label>
+              <input 
+                type="text" 
+                class="form-control"
+                [class.is-invalid]="showUsernameError"
+                id="username" 
+                [(ngModel)]="username"
+                name="username">
+              <div class="text-danger position-absolute end-0" 
+                   [class.d-block]="showUsernameError"
+                   [class.d-none]="!showUsernameError">
+                El valor de usuario no puede estar vacío
+              </div>
+            </div>
+
+            <!-- Campo Contraseña -->
+            <div class="mb-3 position-relative">
+              <label for="password" class="form-label">Clave de acceso</label>
+              <input 
+                type="password" 
+                class="form-control"
+                [class.is-invalid]="showPasswordError"
+                id="password" 
+                [(ngModel)]="password"
+                name="password">
+              <div class="text-danger position-absolute end-0"
+                   [class.d-block]="showPasswordError"
+                   [class.d-none]="!showPasswordError">
+                El valor de clave no puede estar vacío
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
